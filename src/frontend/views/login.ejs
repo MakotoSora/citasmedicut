@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Login administrador - Citas MediCut</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Login administrador</h1>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Iniciar sesión</h2>
+      <% if (typeof error !== 'undefined' && error) { %>
+        <div class="badge badge-error"><%= error %></div>
+      <% } %>
+
+      <form method="POST" action="/login" class="form">
+        <div class="form-row">
+          <label>Usuario</label>
+          <input type="text" name="usuario" required />
+        </div>
+        <div class="form-row">
+          <label>Contraseña</label>
+          <input type="password" name="password" required />
+        </div>
+        <button type="submit">Entrar</button>
+      </form>
+
+      <p class="hint">
+        Solo para uso del administrador. Las credenciales se configuran en variables de entorno
+        (por ejemplo ADMIN_USER y ADMIN_PASSWORD).
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <small>Citas MediCut - Login admin</small>
+  </footer>
+</body>
+</html>

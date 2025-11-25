@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Citas MediCut - Panel básico</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Citas MediCut</h1>    
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Usuarios</h2>
+
+      <form id="form-usuario" class="form">
+        <div class="form-row">
+          <label>Nombre</label>
+          <input type="text" id="usuario-nombre" required />
+        </div>
+        <div class="form-row">
+          <label>Correo</label>
+          <input type="email" id="usuario-correo" required />
+        </div>
+        <div class="form-row">
+          <label>Rol</label>
+          <select id="usuario-rol">
+            <option value="usuario">Usuario</option>
+            <option value="doctor">Doctor</option>
+            <option value="admin">Admin</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>Contraseña</label>
+          <input type="password" id="usuario-contrasena" required />
+        </div>
+        <button type="submit">Crear usuario</button>
+      </form>
+
+      <h3>Listado de usuarios</h3>
+      <table id="tabla-usuarios">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Correo</th>
+            <th>Rol</th>
+          </tr>
+        </thead>
+        <tbody>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Doctores</h2>
+
+      <form id="form-doctor" class="form">
+        <div class="form-row">
+          <label>Nombre</label>
+          <input type="text" id="doctor-nombre" required />
+        </div>
+        <div class="form-row">
+          <label>Especialidad</label>
+          <input type="text" id="doctor-especialidad" required />
+        </div>
+        <div class="form-row">
+          <label>Correo</label>
+          <input type="email" id="doctor-correo" required />
+        </div>
+        <div class="form-row">
+          <label>Teléfono</label>
+          <input type="text" id="doctor-telefono" />
+        </div>
+        <button type="submit">Crear doctor</button>
+      </form>
+
+      <h3>Listado de doctores</h3>
+      <table id="tabla-doctores">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Especialidad</th>
+            <th>Correo</th>
+            <th>Teléfono</th>
+          </tr>
+        </thead>
+        <tbody>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Citas</h2>
+
+      <p class="hint">
+        Nota: para crear citas necesitas tener al menos un usuario y un doctor creados.
+      </p>
+
+      <form id="form-cita" class="form">
+        <div class="form-row">
+          <label>ID Usuario</label>
+          <input type="number" id="cita-usuarioId" required />
+        </div>
+        <div class="form-row">
+          <label>ID Doctor</label>
+          <input type="number" id="cita-doctorId" required />
+        </div>
+        <div class="form-row">
+          <label>Fecha y hora</label>
+          <input type="datetime-local" id="cita-fecha" required />
+        </div>
+        <div class="form-row">
+          <label>Motivo</label>
+          <input type="text" id="cita-motivo" required />
+        </div>
+        <button type="submit">Crear cita</button>
+      </form>
+
+      <h3>Listado de citas</h3>
+      <table id="tabla-citas">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Fecha</th>
+            <th>Motivo</th>
+            <th>Estado</th>
+            <th>Usuario ID</th>
+            <th>Doctor ID</th>
+          </tr>
+        </thead>
+        <tbody>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <small>Frontend básico para pruebas - Citas MediCut (DB: cut).</small>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

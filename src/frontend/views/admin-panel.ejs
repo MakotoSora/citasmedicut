@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Panel de administración - Citas MediCut</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Panel de administración</h1>
+    <p>Bienvenido, <strong><%= (usuario && usuario.nombre) || 'Administrador' %></strong></p>
+    <a href="/" style="color:#bfdbfe;">Ir al panel principal</a> |
+    <a href="/logout" style="color:#fecaca;">Cerrar sesión</a>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Resumen rápido</h2>
+      <p>Este es un panel de ejemplo protegido por el middleware <code>requiereAdmin</code>.</p>
+      <ul>
+        <li>Solo usuarios autenticados como admin pueden ver esta página.</li>
+        <li>Desde aquí puedes enlazar a más secciones de gestión (usuarios, doctores, citas, etc.).</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <small>Citas MediCut - Panel admin</small>
+  </footer>
+</body>
+</html>
